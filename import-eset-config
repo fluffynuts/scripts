@@ -24,6 +24,8 @@ if test -z "$SOURCE"; then
   exit 2
 fi
 
+xmllint --noout "$SOURCE";
+
 BEFORE="/tmp/.import-verify-before.xml"
 AFTER="/tmp/.import-verify-after.xml"
 
