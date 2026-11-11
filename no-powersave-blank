@@ -1,0 +1,4 @@
+#!/bin/bash
+xset -dpms
+xset s blank
+xset s 600 600

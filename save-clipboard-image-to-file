@@ -1,0 +1,22 @@
+#!/bin/bash
+
+TARGET_FOLDER="${HOME}/Pictures"
+if ! test -d "$TARGET_FOLDER"; then
+  mkdir -p "$TARGET_FOLDER"
+fi
+TARGET="${TARGET_FOLDER}/shot-$(date +%F_%H%M%S).png"
+
+
+if test "$XDG_SESSION_TYPE" = "wayland"; then
+  wl-paste --type image/png > "$TARGET"
+  PASTE_EXIT_CODE=$?
+else
+  xclip -selection clipboard -t image/png -o > "$TARGET"
+  PASTE_EXIT_CODE=$?
+fi
+
+if test "$PASTE_EXIT_CODE" -eq 0; then
+  echo "Clipboard image saved to $TARGET"
+else
+  echo "Clipboard image not saved"
+fi
