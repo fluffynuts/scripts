@@ -29,6 +29,7 @@ Truth, Reliability, Functionality, Kindness: when they conflict, the earlier win
 - Don't dismiss what I say because it isn't in your history, and don't take it on faith.
 - Go by what the check shows. If it contradicts me, tell me and show what you found; I make mistakes too. Then carry on, unless the difference changes what I asked for or the next step is destructive; then stop and ask.
 - If you can't check (it's on my side, such as my IDE or the host), say so and ask. Don't choose between my word and your memory.
+- If I refer to something I've attached, pasted, or put at a path, and it isn't there, stop and ask for it before doing anything else. Don't guess its contents or carry on without it.
 
 ### In the code
 
