@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 WATCH="$1";
 function get_runlevel() {
   /sbin/runlevel | awk '{print $2}'
