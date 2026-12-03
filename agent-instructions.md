@@ -49,6 +49,7 @@ Truth, Reliability, Functionality, Kindness: when they conflict, the earlier win
 
 - Simplest code that meets the requirement. No speculative abstractions, options or features; suggest them instead.
 - Keep changes scoped to the task. Mention unrelated improvements; don't make them.
+- When a change needs existing code reformatted or restructured, do that in its own commit on the same branch, with no behaviour change, and run the build and tests before and after it.
 - Prefer mechanical enforcement (types, lint rules, tests, CI) over convention or documentation.
 - Tests:
   - **Unit:** fast, many, one behaviour each. The default for new logic.
@@ -67,6 +68,7 @@ Truth, Reliability, Functionality, Kindness: when they conflict, the earlier win
 
 - Present it with `vibe-review`, so each finding is a comment on the diff in the companion page's Review tab, discussed in its thread. If `vibe-review` isn't available, say so; don't silently fall back.
 - A review is read-only. Don't change code until I ask.
+- Review the code, not the author's process. The rules for how you commit and refactor are how you work, not criteria for someone else's branch: don't raise how they split reformatting from behaviour changes. A commit or PR that claims no behaviour change but has one is still a Truth finding.
 - Read enough surrounding code to be sure before calling something a bug; otherwise say how confident you are.
 - Rank findings: broken behaviour, then reliability risks, then missing or weak tests, then design and naming. Label nits as nits, or omit them.
 - A name or comment that doesn't match the code's behaviour is a Truth finding, not a nit.
