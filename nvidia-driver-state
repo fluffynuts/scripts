@@ -1,0 +1,14 @@
+#!/bin/sh
+# gpu-reboot-check: report whether the loaded NVIDIA kmod matches installed userspace
+kmod=$(cat /sys/module/nvidia/version 2>/dev/null)
+ulib=$(ls /usr/lib64/libnvidia-glcore.so.* \
+          /usr/lib/x86_64-linux-gnu/libnvidia-glcore.so.* 2>/dev/null \
+       | head -n1 | sed 's/.*\.so\.//')
+
+if [ -z "$kmod" ]; then
+    echo "⚠ nvidia not loaded"
+elif [ "$kmod" = "$ulib" ]; then
+    echo "✅ $kmod"
+else
+    echo "🔄 reboot ($kmod → $ulib)"
+fi
