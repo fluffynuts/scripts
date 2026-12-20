@@ -34,6 +34,7 @@ while true; do
   if test -z "$(pidof $WATCH)"; then
     sleep $RESTART_DELAY
     check_runlevel_changed
+    echo "restarting $WATCH" >> /tmp/watchdog.log
     $WATCH &
     sleep 5
   fi
