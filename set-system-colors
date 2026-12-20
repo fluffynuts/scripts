@@ -44,7 +44,7 @@ profiles = {
     "fire": {
         "ram": [ "FB1D04", "F13704", "EE5204", "FB6D0E" ],
         "board": "DA0303",
-        "gpu": "",
+        "gpu": "FF5500",
         "mouse": "D53803"
     }
 }
